@@ -1,16 +1,31 @@
 # Kavach
 
-**Real-time scam-call protection that speaks.** Built for AssemblyAI's "Voice hackathon week: Hack into speech".
+**Real-time scam-call protection that speaks.** Started at AssemblyAI's "Voice hackathon week: Hack into speech",
+now a public beta for families everywhere.
 
 > Others beep. Kavach speaks, in your son's voice, takes over the call, alerts the family, and writes the police
 > complaint. And we can prove how well it works.
 
+**Status (December 2026):** public beta. Six languages (English, Spanish, Portuguese, German, French, Italian), accounts
+and families on Supabase, an Android app with one-time "Full protection" setup, and a live server on Render.
+
+## What's new
+
+| When | What changed |
+|---|---|
+| Dec 2026 | Progress posts for LinkedIn, X and Reddit ([docs/PROGRESS_POST.md](docs/PROGRESS_POST.md)) |
+| Nov 2026 | **Takeover that sounds like the real person**: the family says who the phone belongs to (man or woman, age group); Kavach answers in that person's own cloned voice and matching manner |
+| Nov 2026 | **Learns how the person talks** (opt-in): keeps only the manner of speaking from their own side of calls, never names, numbers or content; can be switched off or erased |
+| Nov 2026 | **Faster takeover**: the reply is prepared during the settle wait, the takeover voice is warmed up as soon as a call is flagged, and the database is off the live call path |
+| Nov 2026 | **Supabase** for sign-in and the database (row-level security on every table), schema in [supabase/schema.sql](supabase/schema.sql) |
+| Nov 2026 | **Full protection** setup on Android (Shizuku, one time), protection-level banner on the home screen |
+| Nov 2026 | Families and accounts, pairing code for the parent's phone, one Telegram bot for every family, six languages |
+
 ## The problem
 
 A parent gets a call from a "police officer" or "CBI" or "customs": a parcel with drugs, an arrest warrant, "stay on
-the line and tell no one", then a demand to pay into a "safe account". These digital-arrest and KYC scams cost Indian
-families crores every month. Today's tools (Google Scam Detection, Truecaller, Airtel Fraud Alert) show a banner or
-beep. A frightened 70-year-old mid-call often does not look at a banner.
+the line and tell no one", then a demand to pay into a "safe account". Impersonation scams like these cost families
+everywhere enormous sums every year. Today's tools show a banner or beep. A frightened 70-year-old mid-call often does not look at a banner.
 
 ## What Kavach does
 
@@ -115,16 +130,31 @@ takes over. In the app, "My voice" lets Papa and the son record a consented 10â€
 
 ## Limitations (please read)
 
-- **A simulator, not telephony.** Real phone-call capture needs a dialer or carrier integration; this version stands in
-  for it with two browser tabs.
-- **English only.** The language is a config value. Hindi is planned as soon as AssemblyAI ships Hindi TTS (streaming
-  speech-to-text already lists `hi`).
+- **Real calls need Full protection.** Direct call capture on Android uses Shizuku, set up once by the family; without
+  it the call has to be on speaker. Shizuku has to be started again after the phone restarts.
+- **Six languages.** English is tested most; German, French and Italian have not yet been tried on live calls. Hindi
+  waits for AssemblyAI text-to-speech.
 - **Synthetic eval audio.** TTS audio is cleaner than a real phone line, so real-world numbers may be lower.
 - **Small test set.** 36 calls: a single call moves a rate by about 3 points.
-- **No auth.** Anyone who can reach the server and knows a call id can join it. Fine for a demo; not for production.
+- **Beta.** Accounts and families are new; the newest build (person-matched takeover, learning) has not yet been
+  through real phone calls.
 - **Shared TTS session.** A barge-in on one call would cancel the warning of another concurrent call.
 - **Free-tier limits** shaped the design: the LLM account allows 30 requests per minute, and 5 new streaming sessions
   per minute.
+
+## Pricing (planned)
+
+Kavach is **free during the beta**. The plans below are what we intend to offer after it, and may change.
+
+| Plan | Price | What you get |
+|---|---|---|
+| **Free** | $0 | Live scam detection, the spoken warning in a family member's cloned voice, Telegram alerts, end the call remotely |
+| **Family** | $4.99 / month or $49 / year | Everything in Free, plus the takeover in the protected person's own voice, evidence capture, the complaint draft (PDF) and voice notes to the parent's phone |
+| **Family Plus** | $8.99 / month | Everything in Family for up to three protected phones, plus learning how each person talks |
+
+Running cost is mostly speech-to-text, text-to-speech and the language model, billed per call minute, so a normal
+call that is never flagged costs very little. Banks, insurers and phone carriers who want to offer Kavach to their
+customers: open an issue.
 
 ## Results
 
