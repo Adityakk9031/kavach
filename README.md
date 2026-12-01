@@ -124,7 +124,7 @@ takes over. In the app, "My voice" lets Papa and the son record a consented 10â€
   turn is flagged as a decoy in the log.
 - **Draft-only report.** The complaint is a draft the user reviews and files themselves at cybercrime.gov.in or via
   1930. Nothing is ever auto-submitted anywhere.
-- **No real calls.** It is a simulator. No outbound calls, no real numbers.
+- **No outbound calls.** Kavach only listens to calls the protected person receives; it never dials anyone.
 - **Secrets stay server-side** in `.env` (git-ignored); the Telegram token is kept out of logs.
 - Eval calls never send real family alerts.
 
